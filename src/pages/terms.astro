@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://rocisapps.com/terms.html#webpage",
+  "name": "Terms of Service | ROCIs Apps Productivity Suites",
+  "url": "https://rocisapps.com/terms.html",
+  "description": "Review the Terms of Service for ROCIs Tasks and ROCIs Schedule, outlining user rights, offline productivity app licensing, and service commitments.",
+  "dateModified": "2026-09-29",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://rocisapps.com/#website",
+    "name": "ROCIs Apps",
+    "url": "https://rocisapps.com/"
+  },
+  "publisher": {
+    "@id": "https://rocisapps.com/#organization",
+    "@type": "Organization",
+    "name": "ROCIs Apps",
+    "url": "https://rocisapps.com/",
+    "logo": "https://rocisapps.com/Assets/web/favicon-512.png?v=20260930",
+    "sameAs": [
+      "https://github.com/roeeilouz",
+      "https://roee.ilouz.xyz",
+      "https://github.com/RoeeIlouz/ROCIs-Schedule"
+    ]
+  }
+};
+---
+
+<BaseLayout
+  title="Terms of Service | ROCIs Apps Productivity Suites"
+  description="Review the Terms of Service for ROCIs Tasks and ROCIs Schedule, outlining user rights, offline productivity app licensing, and service commitments."
+  canonical="https://rocisapps.com/terms.html"
+  currentPage="terms"
+  schema={schema}
+>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow eyebrow-pill">Legal</p>
+      <h1 id="page-title">Terms of Service</h1>
+      <p class="doc-meta">Last Updated: <time datetime="2026-07-02">July 2, 2026</time></p>
+    </div>
+  </section>
+
+  <div class="container page-body doc-layout">
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>
+        <li><a href="#description-of-service">1. Description of Service</a></li>
+        <li><a href="#user-accounts-security">2. User Accounts &amp; Security</a></li>
+        <li><a href="#subscription-plans-billing">3. Subscription Plans &amp; Billing</a></li>
+        <li><a href="#user-conduct-content">4. User Conduct &amp; Content</a></li>
+        <li><a href="#intellectual-property">5. Intellectual Property</a></li>
+        <li><a href="#disclaimers-warranties">6. Disclaimers &amp; Warranties</a></li>
+        <li><a href="#limitation-of-liability">7. Limitation of Liability</a></li>
+        <li><a href="#governing-law">8. Governing Law</a></li>
+        <li><a href="#contact-us">9. Contact Us</a></li>
+      </ol>
+    </nav>
+    <article class="doc">
+      <p>
+        Welcome to ROCIs Tasks. These Terms of Service ("Terms") govern your access to and use of the ROCIs Tasks mobile application, web application, and related services (collectively, the "Service").
+      </p>
+      <p>
+        By accessing or using our Service, you agree to be bound by these Terms. If you do not agree to these Terms, please do not access or use the Service.
+      </p>
+
+      <h2 id="description-of-service">1. Description of Service</h2>
+      <p>
+        ROCIs Tasks is a workload management and task-tracking utility designed for students, researchers, and creators. Features include:
+      </p>
+      <ul>
+        <li>Task creation, priority leveling, subtask checklists, and file attachments.</li>
+        <li>On-device calendar sync and Google Calendar integration.</li>
+        <li>Interactive Android home screen widgets.</li>
+        <li>Offline caching via Hive and remote cloud synchronization via Google Firebase Firestore.</li>
+      </ul>
+
+      <h2 id="user-accounts-security">2. User Accounts &amp; Security</h2>
+      <p>
+        You may register for an account using Google Sign-In or your email address. You are responsible for safeguarding your credentials and any activity occurring under your account. You agree to notify us immediately of any unauthorized access.
+      </p>
+
+      <h2 id="subscription-plans-billing">3. Subscription Plans &amp; Billing</h2>
+      <p>
+        ROCIs Tasks offers a Free Tier and a Premium PRO subscription. Subscriptions are processed via RevenueCat and corresponding app store merchants (Google Play Store, Apple App Store).
+      </p>
+      <ul>
+        <li><strong>Free Tier Limits:</strong> Limited to 5 categories, 1 home screen widget, and excludes recurring tasks, checklist structures, or file attachments.</li>
+        <li><strong>PRO Entitlements:</strong> Unlocks unlimited categories, checklist items, recurring schedules, file attachments, and widgets.</li>
+        <li><strong>Birthday Promo Waiver:</strong> All premium PRO features are unlocked automatically for all users without charge during our annual promotional period from June 16 to July 16. Regular subscription rates apply outside this window.</li>
+      </ul>
+
+      <h2 id="user-conduct-content">4. User Conduct &amp; Content</h2>
+      <p>
+        You retain ownership of any data, text, or file attachments you upload to the Service ("User Content"). You grant us a limited license to store, cache, and transmit this content solely to provide the Service to you. You agree not to upload content that is illegal, abusive, infringing, or harmful to servers.
+      </p>
+
+      <h2 id="intellectual-property">5. Intellectual Property</h2>
+      <p>
+        Except for User Content, the Service—including the logo, graphics, design system, source code, and assets—is the exclusive property of ROCIs Apps. Unauthorized replication of our brand identity or software is prohibited.
+      </p>
+
+      <h2 id="disclaimers-warranties">6. Disclaimers &amp; Warranties</h2>
+      <p>
+        THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. WE DO NOT GUARANTEE THAT THE SERVICE WILL BE UNINTERRUPTED, SECURE, OR ACCURATE, OR THAT TASK SYNCING WILL FUNCTION IN ALL CELLULAR OR WIFI COVERAGE SCENARIOS.
+      </p>
+
+      <h2 id="limitation-of-liability">7. Limitation of Liability</h2>
+      <p>
+        TO THE MAXIMUM EXTENT PERMITTED BY LAW, ROCIS APPS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF DATA, PRODUCTIVITY LAG, OR ACADEMIC MISSED DEADLINES ARISING OUT OF YOUR USE OF THE SERVICE.
+      </p>
+
+      <h2 id="governing-law">8. Governing Law</h2>
+      <p>
+        These Terms shall be governed by and construed in accordance with local laws, without regard to conflict of law provisions.
+      </p>
+
+      <h2 id="contact-us">9. Contact Us</h2>
+      <p>
+        If you have any questions or feedback regarding these Terms, please contact us at <a href="mailto:support@rocisapps.com">support@rocisapps.com</a>.
+      </p>
+    </article>
+  </div>
+</BaseLayout>

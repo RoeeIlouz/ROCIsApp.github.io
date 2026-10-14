@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://rocisapps.com/remove-items-from-right-click-menu.html#article",
+  "headline": "How to remove items from the right-click menu in Windows",
+  "description": "Where Windows keeps right-click menu entries, how to hide or remove them with the registry, and a tool that does it safely with backups.",
+  "url": "https://rocisapps.com/remove-items-from-right-click-menu.html",
+  "datePublished": "2026-10-03",
+  "dateModified": "2026-10-03",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "ROCI",
+    "url": "https://roee.ilouz.xyz"
+  },
+  "publisher": {
+    "@id": "https://rocisapps.com/#organization"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://rocisapps.com/#website",
+    "name": "ROCIs Apps",
+    "url": "https://rocisapps.com/"
+  },
+  "about": {
+    "@id": "https://rocisapps.com/side-projects.html#context-menu-editor"
+  }
+};
+---
+
+<BaseLayout
+  title="How to Remove Items From the Right-Click Menu in Windows | ROCIs Apps"
+  description="Where Windows keeps right-click menu entries, how to hide or remove them with the registry, and a tool that does it safely with backups."
+  canonical="https://rocisapps.com/remove-items-from-right-click-menu.html"
+  currentPage="side-projects"
+  schema={schema}
+>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow eyebrow-pill">Guide</p>
+      <h1 id="page-title">How to remove items from the right-click menu in Windows</h1>
+      <p class="lead">Apps add entries to the right-click menu when you install them, and many stay behind when you uninstall. Here is where they live, how to remove them by hand, and a safer way.</p>
+    </div>
+  </section>
+
+  <div class="container page-body doc-layout">
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>
+        <li><a href="#kinds">1. Where entries come from</a></li>
+        <li><a href="#regedit">2. Remove them with the registry</a></li>
+        <li><a href="#sendto">3. Send to and New</a></li>
+        <li><a href="#tool">4. The easier way</a></li>
+      </ol>
+    </nav>
+    <article class="doc">
+      <h2 id="kinds">Where entries come from</h2>
+      <p>Windows builds the right-click menu from three different places, and each is removed differently:</p>
+      <ul>
+        <li><strong>Commands</strong> (verbs) under a <code>shell</code> key, such as "Open with Code".</li>
+        <li><strong>Shell extensions</strong> under a <code>shellex\ContextMenuHandlers</code> key, added by programs like 7-Zip or your antivirus.</li>
+        <li><strong>Windows 11 menu items</strong> that apps register through their package. They have no command line, so they do not show up under a <code>shell</code> key.</li>
+      </ul>
+
+      <h2 id="regedit">Remove them with the registry</h2>
+      <p>Open <strong>Registry Editor</strong> (<code>regedit</code>). Before you change anything, back up the key: right-click it and choose <strong>Export</strong>. Entries under <code>HKEY_LOCAL_MACHINE</code> apply to all users and need administrator rights; entries under <code>HKEY_CURRENT_USER</code> do not.</p>
+      <h3>Commands</h3>
+      <p>Look under <code>HKEY_CLASSES_ROOT\*\shell</code> for files, <code>Directory\shell</code> for folders and <code>Directory\Background\shell</code> for the empty space in a folder. To hide a command without deleting it, add a string value named <code>LegacyDisable</code> to its key. To remove it, delete the key.</p>
+      <h3>Shell extensions</h3>
+      <p>Look under <code>shellex\ContextMenuHandlers</code> in the same places. Deleting a handler removes it for good. A gentler way is the block list: under <code>HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Shell Extensions</code>, create a key named <code>Blocked</code> and add a string value named after the handler's CLSID (the <code>{'{...}'}</code> value). Restart Explorer afterwards. The same block list hides Windows 11 packaged items.</p>
+      <p>Matching a name to its CLSID by hand is slow, and the wrong deletion can break an app. That is the main reason to use a tool.</p>
+
+      <h2 id="sendto">Send to and New</h2>
+      <p>The <strong>Send to</strong> menu is a folder of shortcuts. Press <strong>Win+R</strong>, type <code>shell:sendto</code>, and delete or move the shortcuts you do not want. The <strong>New</strong> menu is controlled by <code>ShellNew</code> keys under each file type; renaming a type's <code>ShellNew</code> key to <code>_ShellNew</code> hides it without deleting it.</p>
+
+      <h2 id="tool">The easier way</h2>
+      <p>Context Menu Editor shows every entry in one list, with a switch for each. Turning one off keeps it, so you can bring it back. It also finds entries that point to programs that no longer exist, and backs up anything you edit or delete first.</p>
+      <div class="run-block">
+        <div class="run-head">
+          <p class="run-label" id="run-label">Paste this into PowerShell</p>
+          <button type="button" class="btn btn-primary btn-sm" data-copy="irm https://rocisapps.com/cme | iex" data-copy-done="Command copied">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy
+          </button>
+        </div>
+        <code class="run-cmd" aria-labelledby="run-label">irm https://rocisapps.com/cme | iex</code>
+        <p class="run-note">Free and open source. Nothing is installed, and every edit or delete is backed up first.</p>
+      </div>
+      <p>You can read the source before you run it: <a href="https://github.com/RoeeIlouz/ROCIsContextMenu-Editor" target="_blank" rel="noopener noreferrer">github.com/RoeeIlouz/ROCIsContextMenu-Editor</a>. More on the <a href="/side-projects.html#context-menu-editor">side projects page</a>.</p>
+    </article>
+  </div>
+</BaseLayout>

@@ -1,0 +1,91 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/style.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  currentPage?: string;
+  schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  canonical = new URL(Astro.url.pathname, Astro.site || 'https://rocisapps.com').href,
+  ogImage = 'https://rocisapps.com/Assets/web/og-cover.jpg?v=20260930',
+  currentPage = '',
+  schema,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://api.producthunt.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://rocis-count.roee-ilouz.workers.dev https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="UA_6j9NEGu3aBu7P_cL6vkusxH26-WcNpCITqrg-dBE" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#FDF9F6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15100C" media="(prefers-color-scheme: dark)" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ROCIs Apps" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ROCIs Apps logo — Designed clean, engineered smart" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Icons & Fonts -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/Assets/web/favicon-32.png?v=20260930" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/Assets/web/favicon-512.png?v=20260930" />
+    <link rel="apple-touch-icon" href="/Assets/web/favicon-180.png?v=20260930" />
+    <link rel="preload" href="/fonts/outfit-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/neuton-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Theme & Consent scripts -->
+    <script is:inline src="/theme-init.js?v=3.0.0"></script>
+    <script is:inline defer src="/consent.js?v=3.3.0"></script>
+
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
+
+    <ClientRouter />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <SiteHeader currentPage={currentPage} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+    <div id="toast" class="toast" role="status" aria-live="polite">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+      <span>Copied</span>
+    </div>
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

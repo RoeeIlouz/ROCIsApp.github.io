@@ -3,3 +3,9 @@ AGENTS.md
 .agent/
 ignored/
 ROCIsApp.github.io.code-workspace
+
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+.cloudflare/

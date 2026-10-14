@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | ROCIs Apps"
+  description="The link may be old or mistyped. Return to the ROCIs Apps homepage or contact support."
+  canonical="https://rocisapps.com/404.html"
+>
+  <div class="container">
+    <section class="not-found" aria-labelledby="page-title">
+      <p class="code" aria-hidden="true">404</p>
+      <h1 id="page-title">404 &mdash; Page Not Found</h1>
+      <p class="lead">The link may be old or mistyped. Try one of these instead.</p>
+      <div class="cta-row">
+        <a href="/" class="btn btn-primary">
+          Go to the homepage<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="/contact.html" class="btn btn-secondary">Contact support</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": "https://rocisapps.com/about.html#webpage",
+  "name": "About ROCIs Apps | Offline Flutter Productivity Tools",
+  "url": "https://rocisapps.com/about.html",
+  "description": "Learn how ROCIs Apps builds offline-first Flutter productivity tools, from minimalist task planners to student timetable planners and GPA calculators.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://rocisapps.com/#website",
+    "name": "ROCIs Apps",
+    "url": "https://rocisapps.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://rocisapps.com/#organization",
+    "name": "ROCIs Apps",
+    "url": "https://rocisapps.com/",
+    "logo": "https://rocisapps.com/Assets/web/favicon-512.png?v=20260930",
+    "slogan": "Designed clean, Engineered smart",
+    "sameAs": [
+      "https://github.com/roeeilouz",
+      "https://roee.ilouz.xyz",
+      "https://github.com/RoeeIlouz/ROCIs-Schedule"
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "ROCI",
+      "url": "https://roee.ilouz.xyz",
+      "sameAs": "https://github.com/roeeilouz"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "support@rocisapps.com",
+      "contactType": "customer support"
+    }
+  }
+};
+---
+
+<BaseLayout
+  title="About ROCIs Apps | Offline Flutter Productivity Tools"
+  description="Learn how ROCIs Apps builds offline-first Flutter productivity tools, from minimalist task planners to student timetable planners and GPA calculators."
+  canonical="https://rocisapps.com/about.html"
+  currentPage="about"
+  schema={schema}
+>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow eyebrow-pill">Designed clean, engineered smart</p>
+      <h1 id="page-title">Offline-First Productivity Tools Built for Focused Work</h1>
+      <p class="lead">ROCIs Apps is an independent studio crafting fast, minimalist productivity tools for students, researchers, and makers who want to plan without friction or data surveillance.</p>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+      <div class="about-grid">
+        <article class="about-card">
+          <h2>Offline-first, always</h2>
+          <p>Your calendar, assignments, and task lists should never be held hostage by a spotty campus Wi-Fi network or an unexpected cloud outage. Every ROCIs app stores data locally on your device with zero cloud dependency required. Sync is always an optional layer, never a prerequisite.</p>
+        </article>
+
+        <article class="about-card">
+          <h2>Engineered for deep focus</h2>
+          <p>We believe productivity tools should do their job and get out of your way. No infinite notifications, no social hooks, no AI assistants interrupting your flow. Just clean typography, high contrast, and tactile glass surfaces designed for clarity.</p>
+        </article>
+
+        <article class="about-card">
+          <h2>Cross-platform Flutter core</h2>
+          <p>Built with Google’s Flutter and Dart, ROCIs Apps deliver 120 FPS performance across Android, desktop, and the web. Native integration with system notifications, widgets, and calendars ensures your tools feel right at home on every device you use.</p>
+        </article>
+
+        <article class="about-card">
+          <h2>Respectful of your privacy</h2>
+          <p>No ad trackers, no third-party data broker SDKs, and no selling your study habits. When you connect Google Tasks or Google Calendar, your tokens stay on your device or in your private encrypted vault.</p>
+        </article>
+      </div>
+
+      <div class="about-author">
+        <p>Built with care by <strong>ROCI</strong> (Roee Ilouz), a developer focused on crafting clean software, homelab infrastructure, and thoughtful digital tools.</p>
+        <div class="cta-row">
+          <a href="https://roee.ilouz.xyz" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>roee.ilouz.xyz
+          </a>
+          <a href="https://github.com/roeeilouz" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
