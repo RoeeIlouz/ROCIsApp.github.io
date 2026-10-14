@@ -31,8 +31,16 @@ export function initSite() {
   const THEMES = ['light', 'dark', 'amoled'];
   const THEME_NAMES: Record<string, string> = { light: 'Light', dark: 'Dark', amoled: 'AMOLED black' };
   const themeToggle = $('#theme-toggle');
-  const currentTheme = () => {
+
+  const getSavedTheme = () => {
+    const saved = storage.get('theme');
+    if (saved && THEMES.includes(saved)) return saved;
     const t = root.getAttribute('data-theme') || 'dark';
+    return THEMES.includes(t) ? t : 'dark';
+  };
+
+  const currentTheme = () => {
+    const t = root.getAttribute('data-theme') || getSavedTheme();
     return THEMES.includes(t) ? t : 'dark';
   };
 
@@ -43,6 +51,10 @@ export function initSite() {
     themeToggle.setAttribute('aria-label', `Theme: ${THEME_NAMES[t]}. Switch to ${THEME_NAMES[next]}`);
     themeToggle.title = `Theme: ${THEME_NAMES[t]}`;
   };
+
+  // Ensure root data-theme is synchronized on every initSite
+  const activeTheme = getSavedTheme();
+  root.setAttribute('data-theme', activeTheme);
 
   // --- App simulator (declared early so the theme toggle can sync it) ------
   const simScreen = $('#sim-screen');
@@ -489,4 +501,14 @@ export function initSite() {
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', initSite);
   document.addEventListener('astro:page-load', initSite);
+  document.addEventListener('astro:after-swap', () => {
+    try {
+      const allowed = ['light', 'dark', 'amoled'];
+      const saved = localStorage.getItem('theme');
+      const theme = saved && allowed.includes(saved) ? saved : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  });
 }
