@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { calendarGuides } from '../data/calendarGuides';
+import { SCHEDULE_PLAY_TESTING, SCHEDULE_WEB, TASKS_PLAY } from '../data/links';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': 'https://rocisapps.com/#application-schedule',
+  name: 'ROCIs Schedule',
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Android, Web',
+  description: 'Student timetable with school calendar import, assignments, exam countdowns and a GPA tracker.',
+  url: 'https://rocisapps.com/schedule.html',
+  downloadUrl: SCHEDULE_PLAY_TESTING,
+  image: 'https://rocisapps.com/Assets/ROCIsSchedule.png?v=20260930',
+  screenshot: 'https://rocisapps.com/Assets/web/schedule-feature.jpg?v=20260930',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free during the open beta' },
+  publisher: { '@id': 'https://rocisapps.com/#organization' },
+};
+---
+
+<BaseLayout
+  title="ROCIs Schedule: Student Timetable, Assignments & GPA | ROCIs Apps"
+  description="Paste your Canvas, Moodle or Classroom calendar link and get a weekly timetable, assignment reminders, exam countdowns and a GPA tracker. Free open beta on Android and the web."
+  canonical="https://rocisapps.com/schedule.html"
+  ogImage="https://rocisapps.com/Assets/web/schedule-feature.jpg?v=20260930"
+  currentPage="schedule"
+  schema={schema}
+>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow eyebrow-pill">Open beta on Android &middot; free</p>
+      <h1 id="page-title">ROCIs Schedule</h1>
+      <p class="lead">Your semester in one place. Paste your school calendar link and your classes fill in on their own; assignments, exams and grades sit right next to them.</p>
+      <div class="cta-row">
+        <a href={SCHEDULE_PLAY_TESTING} class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-schedule-beta>Join the beta on Google Play</a>
+        <a href={SCHEDULE_WEB} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Open the web app</a>
+      </div>
+      <p class="cta-note">The link signs you up as a tester and opens the Play Store install page. iPhone: <a href="/install-on-iphone.html">install the web app</a>.</p>
+    </div>
+  </section>
+
+  <div class="container page-body">
+    <ul class="features features-plain">
+      <li><div><strong>Paste your school calendar</strong><p>Canvas, Moodle, Google Classroom, Blackboard, Brightspace, Google Calendar, Outlook or iCloud. Classes stay up to date when your school changes them.</p></div></li>
+      <li><div><strong>Weekly timetable</strong><p>Lectures, labs and recitations that repeat every week, color-coded by course, with room and instructor.</p></div></li>
+      <li><div><strong>Assignments</strong><p>Add one in a line ("calc homework friday"), attach photos and files, and get a daily reminder of what is still open.</p></div></li>
+      <li><div><strong>Exams and GPA</strong><p>Countdowns for upcoming exams and a GPA tracker with decimal credits. Share a countdown image with friends.</p></div></li>
+      <li><div><strong>Share courses</strong><p>Send a course to a classmate by QR code or link.</p></div></li>
+      <li><div><strong>Works with ROCIs Tasks</strong><p>Send assignments to <a href="/tasks.html">ROCIs Tasks</a> in one tap, for everything that isn't schoolwork too.</p></div></li>
+    </ul>
+
+    <article class="doc">
+      <h2 id="guides">Where is my calendar link?</h2>
+      <p>Step-by-step guides for each system:</p>
+      <ul>
+        {calendarGuides.map((g) => <li><a href={`/guides/${g.slug}.html`}>{g.name}</a></li>)}
+      </ul>
+
+      <h2 id="beta">About the open beta</h2>
+      <p>ROCIs Schedule is free while in beta. Joining takes one tap on the Play link above; you can leave the beta from the same page at any time. Found a bug or want a feature? <a href="/contact.html">Write to us</a>.</p>
+      <p>Not a student, or need a place for everything else? <a href={TASKS_PLAY} target="_blank" rel="noopener noreferrer">ROCIs Tasks</a> is our planner for everyone.</p>
+    </article>
+  </div>
+</BaseLayout>

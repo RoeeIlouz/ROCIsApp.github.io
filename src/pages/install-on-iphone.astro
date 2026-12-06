@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SCHEDULE_WEB, TASKS_WEB } from '../data/links';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  '@id': 'https://rocisapps.com/install-on-iphone.html#howto',
+  name: 'Install ROCIs Tasks or ROCIs Schedule on iPhone',
+  description: 'Add the ROCIs web apps to your iPhone or iPad home screen so they open full screen like an app.',
+  url: 'https://rocisapps.com/install-on-iphone.html',
+  step: [
+    { '@type': 'HowToStep', position: 1, text: 'Open tasks.rocisapps.com or schedule.rocisapps.com in Safari.' },
+    { '@type': 'HowToStep', position: 2, text: 'Tap the Share button.' },
+    { '@type': 'HowToStep', position: 3, text: 'Tap Add to Home Screen, then Add.' },
+  ],
+  publisher: { '@id': 'https://rocisapps.com/#organization' },
+};
+---
+
+<BaseLayout
+  title="Install ROCIs Tasks & Schedule on iPhone | ROCIs Apps"
+  description="No App Store needed: add ROCIs Tasks or ROCIs Schedule to your iPhone or iPad home screen in three taps. It opens full screen and keeps working offline."
+  canonical="https://rocisapps.com/install-on-iphone.html"
+  currentPage="install-on-iphone"
+  schema={schema}
+>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow eyebrow-pill">iPhone &amp; iPad</p>
+      <h1 id="page-title">Install on iPhone</h1>
+      <p class="lead">The iOS apps are still in progress. Until then, the web apps install on your home screen in three taps, open full screen and keep working offline.</p>
+      <div class="cta-row">
+        <a href={TASKS_WEB} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Open ROCIs Tasks</a>
+        <a href={SCHEDULE_WEB} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Open ROCIs Schedule</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container page-body doc-layout">
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>
+        <li><a href="#safari">1. Add it from Safari</a></li>
+        <li><a href="#other">2. Chrome and other browsers</a></li>
+        <li><a href="#tips">3. Good to know</a></li>
+      </ol>
+    </nav>
+    <article class="doc">
+      <h2 id="safari">Add it from Safari</h2>
+      <ol>
+        <li>Open <a href={TASKS_WEB}>tasks.rocisapps.com</a> or <a href={SCHEDULE_WEB}>schedule.rocisapps.com</a> in Safari.</li>
+        <li>Tap the Share button (the square with an arrow pointing up). On iPad it is at the top of the screen.</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>. Keep <strong>Open as Web App</strong> on if you see it, then tap <strong>Add</strong>.</li>
+      </ol>
+      <p>The icon appears on your home screen and opens the app full screen, without the browser bar.</p>
+
+      <h2 id="other">Chrome and other browsers</h2>
+      <p>On iOS 16.4 and later, Chrome, Edge and Firefox can add web apps too: tap the Share button in the address bar, then <strong>Add to Home Screen</strong>.</p>
+
+      <h2 id="tips">Good to know</h2>
+      <ul>
+        <li><strong>Sign in once.</strong> The home screen app keeps its own sign-in, separate from Safari, so sign in again after adding it.</li>
+        <li><strong>Offline.</strong> After the first launch online, the app opens without a connection and syncs when you're back.</li>
+        <li><strong>Notifications.</strong> Reminders on iPhone depend on web push support in your iOS version; for reliable reminders, use the calendar sync in ROCIs Tasks or subscribe to your school calendar in the iPhone Calendar (<a href="/calendar-guides.html">guides</a>).</li>
+        <li><strong>Android?</strong> Get the full apps on Google Play: <a href="/tasks.html">ROCIs Tasks</a> and <a href="/schedule.html">ROCIs Schedule</a>.</li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

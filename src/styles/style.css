@@ -1157,6 +1157,15 @@ code {
   stroke-linejoin: round;
 }
 
+/* Feature list without icons (app pages). */
+.features-plain {
+  margin-block: 0.5rem 2.5rem;
+}
+
+.features-plain li {
+  grid-template-columns: 1fr;
+}
+
 .features strong {
   display: block;
   font-size: 1.02rem;

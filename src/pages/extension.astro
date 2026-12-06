@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { EXTENSION_CHROME, EXTENSION_EDGE } from '../data/links';
+
+const live = Boolean(EXTENSION_CHROME || EXTENSION_EDGE);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'ROCIs Tasks & Schedule Sidebar',
+  applicationCategory: 'BrowserApplication',
+  operatingSystem: 'Chrome, Edge, Brave',
+  description: 'Browser extension that opens ROCIs Tasks and ROCIs Schedule in the side panel and turns selected text into a task.',
+  url: 'https://rocisapps.com/extension.html',
+  ...(EXTENSION_CHROME ? { downloadUrl: EXTENSION_CHROME } : {}),
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@id': 'https://rocisapps.com/#organization' },
+};
+---
+
+<BaseLayout
+  title="ROCIs Sidebar: Tasks & Schedule in Your Browser | ROCIs Apps"
+  description="A free Chrome and Edge extension that keeps ROCIs Tasks and ROCIs Schedule in your browser's side panel and saves selected text as a task."
+  canonical="https://rocisapps.com/extension.html"
+  currentPage="extension"
+  schema={schema}
+>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow eyebrow-pill">{live ? 'Chrome, Edge, Brave' : 'Coming soon to Chrome and Edge'}</p>
+      <h1 id="page-title">ROCIs Tasks &amp; Schedule Sidebar</h1>
+      <p class="lead">Your to-do list and timetable next to whatever you're reading. One click, or Alt+Shift+R, opens them in the browser's side panel.</p>
+      <div class="cta-row">
+        {EXTENSION_CHROME && <a href={EXTENSION_CHROME} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Add to Chrome</a>}
+        {EXTENSION_EDGE && <a href={EXTENSION_EDGE} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Add to Edge</a>}
+        {!live && <a href="mailto:support@rocisapps.com?subject=ROCIs%20Sidebar%20launch" class="btn btn-primary">Tell me when it's out</a>}
+      </div>
+      {!live && <p class="cta-note">It is on its way to the Chrome Web Store and Edge Add-ons. Until then, the web apps work in any browser tab.</p>}
+    </div>
+  </section>
+
+  <div class="container page-body">
+    <ul class="features features-plain">
+      <li><div><strong>Side panel, both apps</strong><p>Switch between ROCIs Tasks and ROCIs Schedule instantly; both stay loaded, so nothing you typed is lost.</p></div></li>
+      <li><div><strong>Selected text to task</strong><p>Highlight a deadline on any page, right-click, and choose Create Task.</p></div></li>
+      <li><div><strong>Pop-out window</strong><p>Move either app into a small floating window for a second screen.</p></div></li>
+      <li><div><strong>Keyboard shortcut</strong><p>Alt+Shift+R opens the panel; change it at chrome://extensions/shortcuts.</p></div></li>
+    </ul>
+    <article class="doc">
+      <h2 id="privacy">Privacy</h2>
+      <p>The extension only talks to rocisapps.com and Google's sign-in service. It doesn't read the pages you visit, except text you choose to turn into a task. No ads and no tracking. Details in our <a href="/privacy.html">privacy policy</a>.</p>
+    </article>
+  </div>
+</BaseLayout>

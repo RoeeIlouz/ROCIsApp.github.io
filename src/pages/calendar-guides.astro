@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { calendarGuides } from '../data/calendarGuides';
+import { guidesFor } from '../data/guideI18n';
+
+const school = calendarGuides.filter((g) => g.kind === 'school');
+const calendars = calendarGuides.filter((g) => g.kind === 'calendar');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': 'https://rocisapps.com/calendar-guides.html#page',
+  name: 'Calendar guides',
+  url: 'https://rocisapps.com/calendar-guides.html',
+  hasPart: calendarGuides.map((g) => ({
+    '@type': 'HowTo',
+    name: g.title,
+    url: `https://rocisapps.com/guides/${g.slug}.html`,
+  })),
+  publisher: { '@id': 'https://rocisapps.com/#organization' },
+};
+---
+
+<BaseLayout
+  title="Get Your School Calendar on Your Phone: Guides | ROCIs Apps"
+  description="Step-by-step guides to copy your calendar link from Canvas, Moodle, Google Classroom, Blackboard, Brightspace, Google Calendar, Outlook and iCloud, and add it to your phone."
+  canonical="https://rocisapps.com/calendar-guides.html"
+  currentPage="guides"
+  schema={schema}
+>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow eyebrow-pill">Guides</p>
+      <h1 id="page-title">Get your school calendar on your phone</h1>
+      <p class="lead">Every major school system can give you a private calendar link. Copy it once and your classes and deadlines stay up to date in ROCIs Schedule, Google Calendar or the iPhone Calendar.</p>
+    </div>
+  </section>
+
+  <div class="container page-body">
+    <article class="doc">
+      <h2>School systems</h2>
+      <ul>
+        {school.map((g) => <li><a href={`/guides/${g.slug}.html`}>{g.title}</a></li>)}
+      </ul>
+      <h2>Calendar apps</h2>
+      <ul>
+        {calendars.map((g) => <li><a href={`/guides/${g.slug}.html`}>{g.title}</a></li>)}
+      </ul>
+      <h2>In other languages</h2>
+      <ul>
+        {guidesFor('es').map((g) => <li lang="es"><a href={`/es/guides/${g.slug}.html`} hreflang="es">{g.title}</a></li>)}
+        {guidesFor('hi').map((g) => <li lang="hi"><a href={`/hi/guides/${g.slug}.html`} hreflang="hi">{g.title}</a></li>)}
+      </ul>
+      <p>Don't see your system? Look for "Subscribe", "Export", "Calendar feed" or "iCal" in its calendar settings. Any link that ends in <code>.ics</code> or starts with <code>webcal://</code> works. <a href="/contact.html">Tell us</a> which system you use and we'll add a guide.</p>
+    </article>
+  </div>
+</BaseLayout>

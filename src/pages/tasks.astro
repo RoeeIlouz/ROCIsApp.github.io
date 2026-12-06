@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { TASKS_PLAY, TASKS_WEB } from '../data/links';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': 'https://rocisapps.com/#application-tasks',
+  name: 'ROCIs Tasks',
+  applicationCategory: 'ProductivityApplication',
+  operatingSystem: 'Android, Web',
+  description: 'Task planner with plain-language quick add, Google Tasks and Calendar sync, home screen widgets and list sharing.',
+  url: 'https://rocisapps.com/tasks.html',
+  downloadUrl: TASKS_PLAY,
+  image: 'https://rocisapps.com/Assets/ROCIsTasks.png?v=20260930',
+  screenshot: 'https://rocisapps.com/Assets/web/tasks-feature.jpg?v=20260930',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free with Pro in-app purchase' },
+  publisher: { '@id': 'https://rocisapps.com/#organization' },
+};
+---
+
+<BaseLayout
+  title="ROCIs Tasks: Task Planner with Calendar Sync & Widgets | ROCIs Apps"
+  description="Type a task the way you'd say it. ROCIs Tasks syncs with Google Tasks and Calendar, works offline, and puts your list on your home screen. Free on Android and the web."
+  canonical="https://rocisapps.com/tasks.html"
+  ogImage="https://rocisapps.com/Assets/web/tasks-feature.jpg?v=20260930"
+  currentPage="tasks"
+  schema={schema}
+>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow eyebrow-pill">Android &middot; web &middot; free to start</p>
+      <h1 id="page-title">ROCIs Tasks</h1>
+      <p class="lead">Where your day's work lives. Type a task the way you'd say it, see it next to your calendar, and tick it off from your home screen.</p>
+      <div class="cta-row">
+        <a href={TASKS_PLAY} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+        <a href={TASKS_WEB} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Open the web app</a>
+      </div>
+      <p class="cta-note">iPhone: <a href="/install-on-iphone.html">install the web app on your home screen</a>. In the browser: <a href="/extension.html">the sidebar extension</a>.</p>
+    </div>
+  </section>
+
+  <div class="container page-body">
+    <ul class="features features-plain">
+      <li><div><strong>Plain-language quick add</strong><p>"Submit essay tomorrow at 5pm" sets the date, time and reminder for you.</p></div></li>
+      <li><div><strong>One timeline</strong><p>Tasks, Google Calendar and your phone's calendar in one agenda, with list, board, week and calendar views.</p></div></li>
+      <li><div><strong>Two-way Google Tasks sync</strong><p>Edit in either place; the other catches up.</p></div></li>
+      <li><div><strong>Home screen widgets</strong><p>Tick tasks off and browse your agenda without opening the app.</p></div></li>
+      <li><div><strong>Share by link or QR</strong><p>Send a task to anyone; they don't need an account to see it.</p></div></li>
+      <li><div><strong>Private and offline</strong><p>PIN-locked categories, works offline, syncs when you're back. Eight languages.</p></div></li>
+    </ul>
+
+    <article class="doc">
+      <h2 id="students">For students</h2>
+      <p>Using <a href="/schedule.html">ROCIs Schedule</a>? Its assignments show up in your task list, calendar and widgets. Ticking one off marks it done in both apps.</p>
+      <h2 id="pro">Free and Pro</h2>
+      <p>The core planner is free with no ads. Pro adds extra features and supports development.</p>
+    </article>
+  </div>
+</BaseLayout>

@@ -11,6 +11,10 @@ interface Props {
   ogImage?: string;
   currentPage?: string;
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+  /** Page language (BCP 47). */
+  lang?: string;
+  /** The same page in other languages, for hreflang links. */
+  alternates?: { lang: string; href: string }[];
 }
 
 const {
@@ -20,11 +24,13 @@ const {
   ogImage = 'https://rocisapps.com/Assets/web/og-cover.jpg?v=20260930',
   currentPage = '',
   schema,
+  lang = 'en',
+  alternates = [],
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang={lang} dir="ltr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -38,6 +44,8 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
     <meta name="theme-color" content="#FDF9F6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#15100C" media="(prefers-color-scheme: dark)" />
 

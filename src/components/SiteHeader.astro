@@ -16,9 +16,10 @@ const { currentPage = '' } = Astro.props;
       <span class="logo-text">ROCIs <span>Apps</span></span>
     </a>
     <ul class="nav-links" id="nav-links">
-      <li><a href="/#tasks">Tasks</a></li>
-      <li><a href="/#schedule">Schedule <span class="pill-wip">Beta</span></a></li>
-      <li><a href="/#screenshots">Screenshots</a></li>
+      <li><a href="/tasks.html" aria-current={currentPage === 'tasks' ? 'page' : undefined}>Tasks</a></li>
+      <li><a href="/schedule.html" aria-current={currentPage === 'schedule' ? 'page' : undefined}>Schedule <span class="pill-wip">Beta</span></a></li>
+      <li><a href="/extension.html" aria-current={currentPage === 'extension' ? 'page' : undefined}>Extension</a></li>
+      <li><a href="/calendar-guides.html" aria-current={currentPage === 'guides' ? 'page' : undefined}>Guides</a></li>
       <li><a href="/side-projects.html" aria-current={currentPage === 'side-projects' ? 'page' : undefined}>Side projects</a></li>
       <li><a href="/about.html" aria-current={currentPage === 'about' ? 'page' : undefined}>About</a></li>
       <li><a href="/contact.html" class="btn btn-primary btn-sm">Contact us</a></li>

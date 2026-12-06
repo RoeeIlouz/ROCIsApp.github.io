@@ -1,0 +1,12 @@
+---
+import CalendarGuidePage from '../../../components/CalendarGuidePage.astro';
+import { guidesFor } from '../../../data/guideI18n';
+
+export function getStaticPaths() {
+  return guidesFor('es').map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+---
+
+<CalendarGuidePage guide={guide} lang="es" />
